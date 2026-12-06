@@ -1,0 +1,9 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Documentos de trabajo interno (no forman parte del entregable)
+docs/DIAGNOSTICO_Y_PLAN.md
+docs/GUIA_DEFENSA_RDA3.md

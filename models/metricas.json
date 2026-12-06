@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "dataset": "gta6_fan_expectations_2026.csv",
+    "n_brutos": 6000,
+    "n_limpios": 5821,
+    "n_train": 4656,
+    "n_test": 1165,
+    "n_features_originales": 18,
+    "n_features_codificadas": 48,
+    "seed": 42,
+    "average_metricas": "macro",
+    "clases": [
+      "Maybe",
+      "No",
+      "Yes"
+    ],
+    "evaluacion_sobre": "X_test (20 % estratificado, mismo split que el Proyecto 1)",
+    "reentrenado_100_para_app": true,
+    "versiones": {
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1"
+    },
+    "fecha_exportacion": "2026-12-06"
+  },
+  "modelos": {
+    "tradicional": {
+      "nombre": "Regresión Logística (Proyecto 1)",
+      "descripcion": "Pipeline: StandardScaler + OneHotEncoder(drop='first') + LogisticRegression(class_weight='balanced')",
+      "parametros": 147,
+      "accuracy": 0.5313,
+      "precision_macro": 0.4375,
+      "recall_macro": 0.4438,
+      "f1_macro": 0.4341,
+      "matriz_confusion": [
+        [
+          71,
+          76,
+          66
+        ],
+        [
+          81,
+          78,
+          59
+        ],
+        [
+          125,
+          139,
+          470
+        ]
+      ]
+    },
+    "red_neuronal": {
+      "nombre": "Red neuronal (Keras)",
+      "arquitectura": "48 -> Dense(32, ReLU) -> Dropout(0.3) -> Dense(3, Softmax)",
+      "parametros": 1667,
+      "epochs_elegidas": 10,
+      "class_weight": true,
+      "accuracy": 0.5502,
+      "precision_macro": 0.4441,
+      "recall_macro": 0.4527,
+      "f1_macro": 0.4377,
+      "matriz_confusion": [
+        [
+          100,
+          36,
+          77
+        ],
+        [
+          105,
+          47,
+          66
+        ],
+        [
+          154,
+          86,
+          494
+        ]
+      ]
+    }
+  },
+  "referencia_clase_mayoritaria": {
+    "accuracy": 0.63,
+    "precision_macro": 0.21,
+    "recall_macro": 0.3333,
+    "f1_macro": 0.2577
+  },
+  "sensibilidad_semillas": {
+    "n_semillas": 10,
+    "f1_macro_media": 0.4316,
+    "f1_macro_desv": 0.0117,
+    "accuracy_media": 0.5356,
+    "accuracy_desv": 0.0094,
+    "veces_red_supera_f1_tradicional": 6
+  },
+  "esquema_entrada": {
+    "features": [
+      "age",
+      "gender",
+      "region",
+      "primary_platform",
+      "favorite_previous_gta",
+      "years_following_gta6",
+      "primary_info_source",
+      "trailer1_times_watched",
+      "most_anticipated_feature",
+      "hype_score_1to10",
+      "confidence_rockstar_delivers_1to5",
+      "willingness_to_pay_usd",
+      "expected_firstweek_hours",
+      "expects_release_delay",
+      "worried_about_price",
+      "follows_rockstar_socials",
+      "hype_change_vs_6mo_ago",
+      "overall_sentiment"
+    ],
+    "rangos_numericos": {
+      "age": {
+        "min": 13,
+        "max": 59,
+        "mediana": 26,
+        "entero": true
+      },
+      "years_following_gta6": {
+        "min": 0,
+        "max": 13,
+        "mediana": 6,
+        "entero": true
+      },
+      "trailer1_times_watched": {
+        "min": 0,
+        "max": 20,
+        "mediana": 9,
+        "entero": true
+      },
+      "hype_score_1to10": {
+        "min": 1,
+        "max": 10,
+        "mediana": 8,
+        "entero": true
+      },
+      "confidence_rockstar_delivers_1to5": {
+        "min": 1,
+        "max": 5,
+        "mediana": 4,
+        "entero": true
+      },
+      "willingness_to_pay_usd": {
+        "min": 6,
+        "max": 120,
+        "mediana": 72,
+        "entero": true
+      },
+      "expected_firstweek_hours": {
+        "min": 0,
+        "max": 101,
+        "mediana": 14,
+        "entero": true
+      }
+    },
+    "categorias": {
+      "gender": [
+        "Female",
+        "Male",
+        "Non-binary",
+        "Prefer not to say"
+      ],
+      "region": [
+        "Africa",
+        "Asia-Pacific",
+        "Europe",
+        "Latin America",
+        "Middle East",
+        "North America"
+      ],
+      "primary_platform": [
+        "PC",
+        "PlayStation 5",
+        "PlayStation 5 Pro",
+        "Undecided",
+        "Xbox Series X/S"
+      ],
+      "favorite_previous_gta": [
+        "GTA III",
+        "GTA IV",
+        "GTA San Andreas",
+        "GTA V",
+        "GTA Vice City",
+        "Never played GTA",
+        "Red Dead Redemption 2"
+      ],
+      "primary_info_source": [
+        "Friends",
+        "Gaming news sites",
+        "Official Rockstar trailer",
+        "Reddit",
+        "TikTok",
+        "Twitch",
+        "X/Twitter",
+        "YouTube"
+      ],
+      "most_anticipated_feature": [
+        "Better driving physics",
+        "Deeper character customization",
+        "Dual protagonists (Jason & Lucia)",
+        "Graphics & ray tracing",
+        "Improved police/AI systems",
+        "Map size & exploration",
+        "Online/multiplayer mode",
+        "Open-world Vice City map",
+        "Realistic economy & businesses",
+        "Story & narrative depth"
+      ],
+      "expects_release_delay": [
+        "No",
+        "Yes"
+      ],
+      "worried_about_price": [
+        "No",
+        "Yes"
+      ],
+      "follows_rockstar_socials": [
+        "No",
+        "Yes"
+      ],
+      "hype_change_vs_6mo_ago": [
+        "Decreased",
+        "Increased",
+        "Same"
+      ],
+      "overall_sentiment": [
+        "Neutral/Cautious",
+        "Positive",
+        "Very Positive"
+      ]
+    },
+    "valores_por_defecto": {
+      "age": 26,
+      "gender": "Male",
+      "region": "North America",
+      "primary_platform": "PlayStation 5",
+      "favorite_previous_gta": "GTA V",
+      "years_following_gta6": 6,
+      "primary_info_source": "Official Rockstar trailer",
+      "trailer1_times_watched": 9,
+      "most_anticipated_feature": "Open-world Vice City map",
+      "hype_score_1to10": 8,
+      "confidence_rockstar_delivers_1to5": 4,
+      "willingness_to_pay_usd": 72,
+      "expected_firstweek_hours": 14,
+      "expects_release_delay": "Yes",
+      "worried_about_price": "No",
+      "follows_rockstar_socials": "Yes",
+      "hype_change_vs_6mo_ago": "Increased",
+      "overall_sentiment": "Very Positive"
+    }
+  },
+  "perfiles_ejemplo": {
+    "Comprador seguro": {
+      "age": 24,
+      "gender": "Female",
+      "region": "Latin America",
+      "primary_platform": "PlayStation 5 Pro",
+      "favorite_previous_gta": "GTA V",
+      "years_following_gta6": 6,
+      "primary_info_source": "Official Rockstar trailer",
+      "trailer1_times_watched": 15,
+      "most_anticipated_feature": "Dual protagonists (Jason & Lucia)",
+      "hype_score_1to10": 10,
+      "confidence_rockstar_delivers_1to5": 5,
+      "willingness_to_pay_usd": 100,
+      "expected_firstweek_hours": 30,
+      "expects_release_delay": "Yes",
+      "worried_about_price": "No",
+      "follows_rockstar_socials": "Yes",
+      "hype_change_vs_6mo_ago": "Increased",
+      "overall_sentiment": "Very Positive"
+    },
+    "Indeciso": {
+      "age": 24,
+      "gender": "Male",
+      "region": "Latin America",
+      "primary_platform": "PlayStation 5",
+      "favorite_previous_gta": "GTA IV",
+      "years_following_gta6": 6,
+      "primary_info_source": "TikTok",
+      "trailer1_times_watched": 5,
+      "most_anticipated_feature": "Story & narrative depth",
+      "hype_score_1to10": 6,
+      "confidence_rockstar_delivers_1to5": 4,
+      "willingness_to_pay_usd": 50,
+      "expected_firstweek_hours": 15,
+      "expects_release_delay": "Yes",
+      "worried_about_price": "Yes",
+      "follows_rockstar_socials": "Yes",
+      "hype_change_vs_6mo_ago": "Decreased",
+      "overall_sentiment": "Positive"
+    },
+    "Escéptico": {
+      "age": 34,
+      "gender": "Male",
+      "region": "Latin America",
+      "primary_platform": "Undecided",
+      "favorite_previous_gta": "Never played GTA",
+      "years_following_gta6": 1,
+      "primary_info_source": "X/Twitter",
+      "trailer1_times_watched": 2,
+      "most_anticipated_feature": "Open-world Vice City map",
+      "hype_score_1to10": 3,
+      "confidence_rockstar_delivers_1to5": 2,
+      "willingness_to_pay_usd": 25,
+      "expected_firstweek_hours": 3,
+      "expects_release_delay": "Yes",
+      "worried_about_price": "Yes",
+      "follows_rockstar_socials": "No",
+      "hype_change_vs_6mo_ago": "Decreased",
+      "overall_sentiment": "Neutral/Cautious"
+    },
+    "Perfil ambiguo": {
+      "age": 26,
+      "gender": "Male",
+      "region": "North America",
+      "primary_platform": "PlayStation 5",
+      "favorite_previous_gta": "GTA V",
+      "years_following_gta6": 6,
+      "primary_info_source": "Official Rockstar trailer",
+      "trailer1_times_watched": 8,
+      "most_anticipated_feature": "Open-world Vice City map",
+      "hype_score_1to10": 7,
+      "confidence_rockstar_delivers_1to5": 4,
+      "willingness_to_pay_usd": 66,
+      "expected_firstweek_hours": 13,
+      "expects_release_delay": "Yes",
+      "worried_about_price": "No",
+      "follows_rockstar_socials": "Yes",
+      "hype_change_vs_6mo_ago": "Increased",
+      "overall_sentiment": "Positive"
+    }
+  }
+}
